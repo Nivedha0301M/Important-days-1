@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bank Exam Quiz</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+}
+
+/* ========================= */
+/* TIMER AREA */
+/* ========================= */
+
+#timer-container{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#f4f6f9;
+    padding-bottom:10px;
+}
+
+#timer{
+    background:#222;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.timer-buttons{
+    text-align:center;
+}
+
+#pauseBtn,
+#resumeBtn{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    margin:5px;
+}
+
+#pauseBtn{
+    background:#ff9800;
+    color:white;
+}
+
+#resumeBtn{
+    background:#28a745;
+    color:white;
+}
+
+.question{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.question h3{
+    margin-bottom:15px;
+}
+
+.option{
+    display:block;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.option:hover{
+    background:#f0f0f0;
+}
+
+.selected{
+    background:#cfe2ff;
+    border:2px solid #0d6efd;
+}
+
+.mark-btn{
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#ff9800;
+    color:white;
+}
+
+.marked{
+    background:#ffcc80 !important;
+}
+
+.review-marked{
+    background:#e0e0e0 !important;
+    border:2px solid #9e9e9e;
+}
+
+.clear-btn{
+    margin-top:10px;
+    margin-left:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#dc3545;
+    color:white;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#28a745;
+    color:white;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+.result-box{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.review-btn{
+    padding:12px 20px;
+    margin-top:20px;
+    border:none;
+    border-radius:10px;
+    background:#007bff;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.review-question{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.correct{
+    color:green;
+    font-weight:bold;
+}
+
+.wrong{
+    color:red;
+    font-weight:bold;
+}
+
+.unanswered{
+    color:orange;
+    font-weight:bold;
+}
+
+.correct-answer{
+    background:#d4edda;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+.disabled-option{
+    pointer-events:none;
+    opacity:0.6;
+}
+
+.disabled-btn{
+    opacity:0.6;
+    cursor:not-allowed;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Bank Exam MCQ Quiz</h1>
+
+<!-- ========================= -->
+<!-- TIMER -->
+<!-- ========================= -->
+
+<div id="timer-container">
+
+    <div id="timer">
+        Time Left: 20:00
+    </div>
+
+    <div class="timer-buttons">
+
+        <button id="pauseBtn" onclick="pauseTimer()">
+            Pause
+        </button>
+
+        <button id="resumeBtn" onclick="resumeTimer()" disabled>
+            Resume
+        </button>
+
+    </div>
+
+</div>
+
+<div id="quiz"></div>
+
+<button class="submit-btn" onclick="submitQuiz()">
+Submit Quiz
+</button>
+
+</div>
+
+<script>
+
+// ===============================
+// QUESTIONS AREA
+// ===============================
+
+const questions = [
+
+{q:"International Transgender Day of Visibility (TDOV), observed annually on 31 March, was founded in 2009 by American transgender activist Rachel Crandall Crocker to celebrate transgender people and raise awareness of discrimination faced by them. Which year witnessed the first observance of International Transgender Day of Visibility?", options:["2007","2008","2009","2010"], answer:2},
+
+{q:"International Transgender Day of Visibility (TDOV) is observed every year on:", options:["March 29","March 30","March 31","April 1"], answer:2},
+
+{q:"World Autism Awareness Day (WAAD), observed globally to promote awareness about Autism Spectrum Disorder (ASD), is celebrated annually on:", options:["April 1","April 2","April 3","April 4"], answer:1},
+
+{q:"The theme for World Autism Awareness Day (WAAD) 2026 is:", options:["Building Inclusive Communities for Autism","Together for Autism and Humanity","Autism and Humanity – Every Life Has Value","Embracing Neurodiversity for All"], answer:2},
+
+{q:"Which ribbon symbol, adopted in 1999, is associated with World Autism Awareness Day (WAAD)?", options:["Blue ribbon","Puzzle ribbon with bright colours","White ribbon","Rainbow ribbon"], answer:1},
+
+{q:"World Autism Awareness Day (WAAD) was first observed on:", options:["2 April 2006","2 April 2007","2 April 2008","2 April 2009"], answer:2},
+
+{q:"International Children’s Book Day (ICBD) is celebrated on 2 April to commemorate the birth anniversary of which renowned Danish author known as the “Father of Modern Fantasy”?", options:["Jules Verne","Hans Christian Andersen","Lewis Carroll","Roald Dahl"], answer:1},
+
+{q:"The theme of International Children’s Book Day (ICBD) 2026 is:", options:["Stories for a Better Future","Books that Inspire Generations","Plant Stories and the World Will Bloom","Reading Opens New Horizons"], answer:2},
+
+{q:"International Children’s Book Day (ICBD) was first observed in:", options:["1957","1962","1967","1972"], answer:2},
+
+{q:"The Raising Day of the Army Medical Corps (AMC) was observed by the Indian Army (IA) on 3 April 2026, marking the completion of how many years since its establishment in 1764?", options:["260th Raising Day","261st Raising Day","262nd Raising Day","263rd Raising Day"], answer:2},
+
+{q:"The Army Medical Corps (AMC) traces its origin to which year?", options:["1612","1707","1764","1857"], answer:2},
+
+{q:"The Indian Medical Service (IMS), regarded as the precursor to the Army Medical Corps (AMC), was established under the British East India Company in:", options:["1608","1612","1658","1764"], answer:1},
+
+{q:"The United Nations observes the International Day of Conscience (IDC) every year on 5 April with the objective of promoting peace guided by love and conscience. What is the theme for 2026?", options:["Peace Through Humanity and Unity","Acting with Ethics, Empathy, and Integrity","Harmony for Sustainable Communities","Conscience for a Better Tomorrow"], answer:1},
+
+{q:"The first International Day of Conscience (IDC) was observed on:", options:["5 April 2018","5 April 2019","5 April 2020","5 April 2021"], answer:2},
+
+{q:"The 63rd National Maritime Day (NMD) was observed on 5 April 2026 with the theme:", options:["Blue Economy for New India","Maritime India – Empowering Progress","Strengthening Maritime Connectivity","Navigating Towards Prosperity"], answer:1},
+
+{q:"The first National Maritime Day (NMD) was observed on:", options:["5 April 1957","5 April 1960","5 April 1964","5 April 1968"], answer:2},
+
+{q:"Maritime Week 2026 associated with National Maritime Day was observed during which period?", options:["1 April – 7 April 2026","29 March – 5 April 2026","31 March – 6 April 2026","30 March – 7 April 2026"], answer:1},
+
+{q:"The United Nations observes the International Day of Sport for Development and Peace (IDSDP) annually on:", options:["April 5","April 6","April 7","April 8"], answer:1},
+
+{q:"The theme for International Day of Sport for Development and Peace (IDSDP) 2026 is:", options:["Sport for Inclusion and Equality","Building Peace Through Sports","Sport: Building Bridges, Breaking Barriers","Sports for Sustainable Development"], answer:2},
+
+{q:"The International Day of Sport for Development and Peace (IDSDP) was first observed in:", options:["2012","2013","2014","2015"], answer:2},
+
+{q:"The observance of International Day of Sport for Development and Peace (IDSDP) on 6 April commemorates the opening of the first modern Olympic Games held in:", options:["Paris, France","Rome, Italy","Athens, Greece","London, United Kingdom"], answer:2},
+
+{q:"Prevention of Blindness Week 2026 was observed during:", options:["31 March – 6 April","1 April – 7 April","2 April – 8 April","3 April – 9 April"], answer:1},
+
+{q:"Prevention of Blindness Week is led by which organisation?", options:["All India Ophthalmological Society","National Programme for Control of Blindness","National Society for the Prevention of Blindness-India (NSPB-I)","Vision India Foundation"], answer:2},
+
+{q:"The National Society for the Prevention of Blindness-India (NSPB-I) was established in:", options:["1955","1960","1965","1970"], answer:1},
+
+{q:"The International Day of Reflection on the 1994 Genocide Against the Tutsi in Rwanda commemorates the victims of the genocide in which over how many people lost their lives?", options:["About 5 lakh","About 7.5 lakh","About 10 lakh","About 15 lakh"], answer:2},
+
+{q:"The inaugural observance of the International Day of Reflection on the 1994 Genocide Against the Tutsi in Rwanda was held on:", options:["7 April 2000","7 April 2002","7 April 2004","7 April 2006"], answer:2},
+
+{q:"The International Day of Reflection on the 1994 Genocide Against the Tutsi in Rwanda 2026 marked which edition of the observance?", options:["30th","31st","32nd","33rd"], answer:2},
+
+{q:"World Health Day, observed annually by the United Nations system and the World Health Organization (WHO), has been celebrated every year on 7 April since:", options:["1948","1949","1950","1951"], answer:2},
+
+{q:"The theme for World Health Day 2026 is:", options:["Universal Health for Every Community","Together for Health. Stand with Science","Health Equity Through Innovation","One World, One Health Future"], answer:1},
+
+{q:"Which pair is correctly matched with its first observance year?", options:["World Autism Awareness Day – 2009; International Day of Conscience – 2021","International Children’s Book Day – 1967; International Day of Sport for Development and Peace – 2014","National Maritime Day – 1960; World Health Day – 1948","International Transgender Day of Visibility – 2008; World Autism Awareness Day – 2007"], answer:1},
+
+{q:"International Romani Day, observed annually on 8 April to celebrate Romani culture and highlight the social, political and economic challenges faced by the Roma community, was first observed in which year?", options:["1988","1990","1992","1995"], answer:1},
+
+{q:"International Romani Day is observed every year on:", options:["April 6","April 7","April 8","April 9"], answer:2},
+
+{q:"The 61st Central Reserve Police Force (CRPF) Valour Day, also known as Shaurya Diwas, was observed on 9 April 2026 to commemorate the bravery displayed by CRPF personnel during which conflict?", options:["Battle of Longewala, 1971","Battle of Sardar Post, 1965","Battle of Rezang La, 1962","Battle of Haji Pir, 1965"], answer:1},
+
+{q:"Central Reserve Police Force (CRPF) Valour Day is popularly known as:", options:["Vijay Diwas","Shaurya Diwas","Samar Smriti Diwas","Veerta Parv"], answer:1},
+
+{q:"World Homeopathy Day (WHD) is observed annually on 10 April to mark the birth anniversary of which German physician regarded as the founder of homeopathy?", options:["Robert Koch","Rudolf Virchow","Christian Friedrich Samuel Hahnemann","Wilhelm Röntgen"], answer:2},
+
+{q:"The theme of World Homeopathy Day (WHD) 2026 is:", options:["Homeopathy for All","Holistic Health for Humanity","Homoeopathy for Sustainable Health","Integrative Medicine for Tomorrow"], answer:2},
+
+{q:"Since which year has the Central Council for Research in Homoeopathy (CCRH) been commemorating World Homeopathy Day?", options:["2014","2015","2016","2017"], answer:2},
+
+{q:"National Safe Motherhood Day (NSMD), observed annually on 11 April, aims primarily to:", options:["Promote child immunisation","Ensure safe delivery and reduce maternal mortality","Eradicate malnutrition among adolescents","Promote reproductive rights awareness only"], answer:1},
+
+{q:"National Safe Motherhood Day (NSMD) was first observed on:", options:["11 April 2001","11 April 2002","11 April 2003","11 April 2004"], answer:2},
+
+{q:"The date chosen for National Safe Motherhood Day (NSMD) commemorates the birth anniversary of:", options:["Sarojini Naidu","Kasturba Gandhi","Kamaladevi Chattopadhyay","Annie Besant"], answer:1},
+
+{q:"World Parkinson’s Day is observed annually on 11 April to commemorate the birth anniversary of which English surgeon who described Parkinson’s disease as “paralysis agitans” in 1817?", options:["Edward Jenner","William Harvey","James Parkinson","Joseph Lister"], answer:2},
+
+{q:"The theme for World Parkinson’s Day 2026 is:", options:["Care Beyond Cure","Living with Parkinson’s","Bridge the Care Gap","Together Against Parkinson’s"], answer:2},
+
+{q:"Parkinson’s disease was referred to as “paralysis agitans” in the work published in:", options:["1807","1812","1817","1820"], answer:2},
+
+{q:"The International Day of Human Space Flight is observed every year on:", options:["April 10","April 11","April 12","April 13"], answer:2},
+
+{q:"The first observance of the International Day of Human Space Flight took place on:", options:["April 12, 2009","April 12, 2010","April 12, 2011","April 12, 2012"], answer:2},
+
+{q:"The year 2011, when the International Day of Human Space Flight was first observed, marked how many years since Yuri Gagarin’s historic flight of 12 April 1961?", options:["40 years","45 years","50 years","60 years"], answer:2},
+
+{q:"Yuri Gagarin became the first human in space on:", options:["12 April 1959","12 April 1960","12 April 1961","12 April 1962"], answer:2},
+
+{q:"International Day for Street Children (IDSC) is observed every year on:", options:["April 10","April 11","April 12","April 13"], answer:2},
+
+{q:"The theme for International Day for Street Children (IDSC) 2026 is:", options:["Every Child Matters","Protect, not Punish","End Violence Against Street Children","Equal Rights for Every Child"], answer:1},
+
+{q:"The International Day for Street Children (IDSC) was launched by:", options:["UNICEF","Save the Children International","Consortium for Street Children (CSC)","Child Rights International Network"], answer:2},
+
+{q:"The first-ever International Day for Street Children (IDSC) was observed in:", options:["2009","2010","2011","2012"], answer:2},
+
+{q:"Siachen Day is observed annually by the Indian Army (IA) on 13 April to commemorate:", options:["Operation Vijay","Operation Cactus","Operation Meghdoot","Operation Trident"], answer:2},
+
+{q:"The year 2026 marks which year of the Indian Army’s presence at the Siachen Glacier?", options:["40th year","41st year","42nd year","43rd year"], answer:2},
+
+{q:"Operation Meghdoot, launched to secure the Siachen Glacier, began in:", options:["1982","1983","1984","1985"], answer:2},
+
+{q:"Which of the following military leaders was associated with Operation Meghdoot?", options:["Sagat Singh","Manohar Lal Chibber","Bipin Rawat","Krishnaswamy Sundarji"], answer:1},
+
+{q:"The 107th anniversary of the Jallianwala Bagh Massacre, also known as the Amritsar Massacre, was observed in 2026 to commemorate the tragic event that occurred in:", options:["1917","1918","1919","1920"], answer:2},
+
+{q:"The Jallianwala Bagh Massacre took place at Amritsar during which festival?", options:["Holi","Diwali","Baisakhi","Dussehra"], answer:2},
+
+{q:"World Chagas Disease Day (WCDD) is observed every year on:", options:["12 April","13 April","14 April","15 April"], answer:2},
+
+{q:"The theme for World Chagas Disease Day (WCDD) 2026 is:", options:["Women at the Heart: Protecting the Next Generation from Chagas Disease","Ending Neglected Tropical Diseases Together","Community Action Against Chagas Disease","Health Equity Through Disease Awareness"], answer:0},
+
+{q:"World Chagas Disease Day (WCDD), observed to raise awareness about Chagas disease or American trypanosomiasis, was first observed on:", options:["14 April 2018","14 April 2019","14 April 2020","14 April 2021"], answer:2},
+
+];
+
+// ===============================
+// VARIABLES
+// ===============================
+
+let userAnswers = new Array(questions.length).fill(null);
+
+let markedForReview = new Array(questions.length).fill(false);
+
+let submitted = false;
+
+// ===============================
+// LOAD QUIZ
+// ===============================
+
+function loadQuiz(){
+
+    const quizDiv = document.getElementById("quiz");
+
+    questions.forEach((question,index)=>{
+
+        const qDiv = document.createElement("div");
+
+        qDiv.classList.add("question");
+
+        qDiv.id = `question_${index}`;
+
+        qDiv.innerHTML = `
+        <h3>Q${index+1}. ${question.q}</h3>
+        `;
+
+        question.options.forEach((option,optIndex)=>{
+
+            const opt = document.createElement("div");
+
+            opt.classList.add("option");
+
+            opt.innerText = option;
+
+            opt.onclick = ()=>selectOption(index,optIndex,opt);
+
+            opt.id = `q${index}_opt${optIndex}`;
+
+            qDiv.appendChild(opt);
+
+        });
+
+        // MARK BUTTON
+
+        const markBtn = document.createElement("button");
+
+        markBtn.innerText = "Mark For Review";
+
+        markBtn.classList.add("mark-btn");
+
+        markBtn.onclick = ()=>toggleMark(index,markBtn);
+
+        qDiv.appendChild(markBtn);
+
+        // CLEAR BUTTON
+
+        const clearBtn = document.createElement("button");
+
+        clearBtn.innerText = "Clear";
+
+        clearBtn.classList.add("clear-btn");
+
+        clearBtn.onclick = ()=>clearAnswer(index);
+
+        qDiv.appendChild(clearBtn);
+
+        quizDiv.appendChild(qDiv);
+
+    });
+
+}
+
+// ===============================
+// SELECT OPTION
+// ===============================
+
+function selectOption(qIndex,optIndex,element){
+
+    if(submitted) return;
+
+    userAnswers[qIndex] = optIndex;
+
+    const options = document.querySelectorAll(`[id^="q${qIndex}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+}
+
+// ===============================
+// MARK FOR REVIEW
+// ===============================
+
+function toggleMark(index,button){
+
+    markedForReview[index] = !markedForReview[index];
+
+    const questionBox = document.getElementById(`question_${index}`);
+
+    if(markedForReview[index]){
+
+        button.classList.add("marked");
+
+        button.innerText = "Marked For Review";
+
+        questionBox.classList.add("review-marked");
+
+    }else{
+
+        button.classList.remove("marked");
+
+        button.innerText = "Mark For Review";
+
+        questionBox.classList.remove("review-marked");
+
+    }
+
+}
+
+// ===============================
+// CLEAR ANSWER
+// ===============================
+
+function clearAnswer(index){
+
+    if(submitted) return;
+
+    userAnswers[index] = null;
+
+    const options = document.querySelectorAll(`[id^="q${index}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+}
+
+// ===============================
+// SUBMIT QUIZ
+// ===============================
+
+function submitQuiz(){
+
+    if(submitted) return;
+
+    submitted = true;
+
+    clearInterval(timer);
+
+    let score = 0;
+
+    let correctCount = 0;
+    let wrongCount = 0;
+    let unansweredCount = 0;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        if(userAns === null){
+
+            unansweredCount++;
+
+        }
+        else if(userAns === question.answer){
+
+            score += 1;
+            correctCount++;
+
+        }
+        else{
+
+            score -= 0.25;
+            wrongCount++;
+
+        }
+
+    });
+
+    let attempted = correctCount + wrongCount;
+
+    let accuracy = attempted > 0
+    ? ((correctCount/attempted)*100).toFixed(2)
+    : 0;
+
+    document.body.innerHTML = `
+
+    <div class="container">
+
+        <div class="result-box">
+
+            <h1>Quiz Submitted ✅</h1>
+
+            <h2>Total Score: ${score.toFixed(2)}</h2>
+
+            <h3>Correct Answers: ${correctCount}</h3>
+
+            <h3>Wrong Answers: ${wrongCount}</h3>
+
+            <h3>Unanswered Questions: ${unansweredCount}</h3>
+
+            <h3>Accuracy: ${accuracy}%</h3>
+
+            <button class="review-btn" onclick="reviewAnswers()">
+            Review Answers
+            </button>
+
+            <div id="reviewSection"></div>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+// ===============================
+// REVIEW ANSWERS
+// ===============================
+
+function reviewAnswers(){
+
+    const reviewSection = document.getElementById("reviewSection");
+
+    let html = `<h1 style="margin-top:40px;">Review Section</h1>`;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        let status = "";
+        let marks = "";
+
+        if(userAns === null){
+
+            status = `<span class="unanswered">Unanswered</span>`;
+            marks = `0 Marks`;
+
+        }
+        else if(userAns === question.answer){
+
+            status = `<span class="correct">Correct ✅</span>`;
+            marks = `+1 Mark`;
+
+        }
+        else{
+
+            status = `<span class="wrong">Wrong ❌</span>`;
+            marks = `-0.25 Mark`;
+
+        }
+
+        html += `
+
+        <div class="review-question">
+
+            <h3>Q${index+1}. ${question.q}</h3>
+
+            <p>${status}</p>
+
+            <p><b>Marks:</b> ${marks}</p>
+
+            <p>
+            <b>Your Answer:</b>
+            ${
+                userAns === null
+                ? "Not Attempted"
+                : question.options[userAns]
+            }
+            </p>
+
+            <div class="correct-answer">
+            <b>Correct Answer:</b>
+            ${question.options[question.answer]}
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    reviewSection.innerHTML = html;
+
+}
+
+// ===============================
+// TIMER
+// ===============================
+
+let time = 1800;
+
+let timer;
+
+let isPaused = false;
+
+function startTimer(){
+
+    timer = setInterval(()=>{
+
+        if(!isPaused){
+
+            let minutes = Math.floor(time/60);
+
+            let seconds = time%60;
+
+            document.getElementById("timer").innerText =
+            `Time Left: ${minutes}:${seconds < 10 ? '0'+seconds : seconds}`;
+
+            time--;
+
+            if(time < 0){
+
+                clearInterval(timer);
+
+                alert("Time is up! Quiz auto-submitted.");
+
+                submitQuiz();
+
+            }
+
+        }
+
+    },1000);
+
+}
+
+// ===============================
+// PAUSE TIMER
+// ===============================
+
+function pauseTimer(){
+
+    if(submitted) return;
+
+    isPaused = true;
+
+    document.getElementById("pauseBtn").disabled = true;
+
+    document.getElementById("resumeBtn").disabled = false;
+
+    // Disable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.add("disabled-option");
+    });
+
+    // Disable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = true;
+        btn.classList.add("disabled-btn");
+    });
+
+}
+// ===============================
+// RESUME TIMER
+// ===============================
+
+function resumeTimer(){
+
+    if(submitted) return;
+
+    isPaused = false;
+
+    document.getElementById("pauseBtn").disabled = false;
+
+    document.getElementById("resumeBtn").disabled = true;
+
+    // Enable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.remove("disabled-option");
+    });
+
+    // Enable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = false;
+        btn.classList.remove("disabled-btn");
+    });
+
+}
+// ===============================
+
+loadQuiz();
+
+startTimer();
+
+</script>
+
+</body>
+</html>
